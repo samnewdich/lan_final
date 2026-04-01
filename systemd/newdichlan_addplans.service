@@ -1,0 +1,17 @@
+[Unit]
+Description=NEWDICH Add Plans — Manages subscription plans
+After=network.target newdichlan_startup.service mariadb.service
+Requires=newdichlan_startup.service
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/html/newdichlan/nodejs_services
+ExecStart=/usr/bin/node /var/www/html/newdichlan/nodejs_services/addplans.js
+Restart=always
+RestartSec=7
+StandardOutput=journal
+StandardError=journal
+User=root
+
+[Install]
+WantedBy=multi-user.target

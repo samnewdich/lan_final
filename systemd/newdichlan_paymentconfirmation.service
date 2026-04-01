@@ -1,0 +1,17 @@
+[Unit]
+Description=NEWDICH LAN Payment Confirmation — Handles payment verification
+After=network.target newdichlan_startup.service mariadb.service
+Requires=newdichlan_startup.service
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/html/newdichlan/nodejs_services
+ExecStart=/usr/bin/node /var/www/html/newdichlan/nodejs_services/paymentconfirmation.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+User=root
+
+[Install]
+WantedBy=multi-user.target

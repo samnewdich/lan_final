@@ -1,0 +1,17 @@
+[Unit]
+Description=NEWDICH WiFi Manager — MAC-based hotspot control + real-time device API
+After=network.target newdichlan_startup.service
+Requires=newdichlan_startup.service
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/html/newdichlan/nodejs_services
+ExecStart=/usr/bin/node /var/www/html/newdichlan/nodejs_services/wifi_manager.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+User=root
+
+[Install]
+WantedBy=multi-user.target

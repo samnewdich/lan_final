@@ -1,0 +1,14 @@
+[Unit]
+Description=NEWDICH LAN Startup — Sets up network and iptables on boot
+After=network.target
+Before=newdichlan_wifimanager.service newdichlan_portal.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/newdich/newdichlan_startup.sh
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=NEWDICH Real-Time Devices — Polls wifi_manager and serves device data
+After=network.target newdichlan_wifimanager.service
+Requires=newdichlan_wifimanager.service
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/html/newdichlan/nodejs_services
+ExecStart=/usr/bin/node /var/www/html/newdichlan/nodejs_services/realtimedevices.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+User=root
+
+[Install]
+WantedBy=multi-user.target
